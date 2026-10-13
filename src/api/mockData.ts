@@ -1,0 +1,276 @@
+import { Doctor, Prescription, ServiceItem, Slot } from './types';
+
+export const MOCK_CLINICS = [
+  {
+    id: 'clinic-1',
+    name: 'Tapza Clinic — Road No. 36, Jubilee Hills, Hyderabad',
+    shortName: 'Tapza Jubilee Hills',
+    phone: '+91 40 2355 8900',
+    timing: '8:00 AM – 9:30 PM',
+  },
+  {
+    id: 'clinic-2',
+    name: 'Tapza Clinic — Benz Circle, Vijayawada',
+    shortName: 'Tapza Benz Circle',
+    phone: '+91 866 248 1122',
+    timing: '8:30 AM – 9:00 PM',
+  },
+];
+
+export const MOCK_DOCTORS: Doctor[] = [
+  {
+    id: 'doc-1',
+    name: 'Dr. V. Ramana Rao',
+    specialty: 'Senior Consultant Physician',
+    photoUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
+    feeInr: 600,
+    languages: ['Telugu', 'English', 'Hindi'],
+    clinic: 'Tapza Clinic — Jubilee Hills, Hyderabad',
+    experienceYears: 18,
+    rating: 4.9,
+  },
+  {
+    id: 'doc-2',
+    name: 'Dr. Ananya Reddy',
+    specialty: 'Pediatrician & Child Health',
+    photoUrl: 'https://images.unsplash.com/photo-1594824813637-67c46927a7c5?auto=format&fit=crop&w=400&q=80',
+    feeInr: 550,
+    languages: ['Telugu', 'English'],
+    clinic: 'Tapza Clinic — Benz Circle, Vijayawada',
+    experienceYears: 12,
+    rating: 4.8,
+  },
+  {
+    id: 'doc-3',
+    name: 'Dr. Mohammed Farhan',
+    specialty: 'Cardiologist & Heart Specialist',
+    photoUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80',
+    feeInr: 850,
+    languages: ['Hindi', 'English', 'Telugu'],
+    clinic: 'Tapza Clinic — Jubilee Hills, Hyderabad',
+    experienceYears: 15,
+    rating: 4.9,
+  },
+  {
+    id: 'doc-4',
+    name: 'Dr. P. Sunitha Lakshmi',
+    specialty: 'Dermatologist & Cosmetologist',
+    photoUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
+    feeInr: 700,
+    languages: ['Telugu', 'English', 'Hindi'],
+    clinic: 'Tapza Clinic — Jubilee Hills, Hyderabad',
+    experienceYears: 10,
+    rating: 4.7,
+  },
+  {
+    id: 'doc-5',
+    name: 'Dr. K. Srinivas Murthy',
+    specialty: 'Orthopedics & Joint Specialist',
+    photoUrl: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80',
+    feeInr: 750,
+    languages: ['Telugu', 'English'],
+    clinic: 'Tapza Clinic — Benz Circle, Vijayawada',
+    experienceYears: 16,
+    rating: 4.8,
+  },
+];
+
+export const MOCK_SERVICES: ServiceItem[] = [
+  {
+    id: 'srv-1',
+    name: 'Full Body Health Checkup (68 Tests)',
+    price: 1499,
+    originalPrice: 2999,
+    image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=500&q=80',
+    badge: 'Popular',
+    duration: '45 mins report in 12 hrs',
+    category: 'Lab Tests',
+    description: 'Comprehensive screening for liver, kidney, sugar, lipid profile, thyroid and CBC with doctor consultation included.',
+  },
+  {
+    id: 'srv-2',
+    name: 'HbA1c & Fasting Blood Sugar Profile',
+    price: 399,
+    originalPrice: 650,
+    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80',
+    badge: 'At Home Sample',
+    duration: 'Quick 10 mins',
+    category: 'Diabetes Care',
+    description: 'Quarterly diabetic monitoring with 3-month average glucose calculation and doctor interpretation note on WhatsApp.',
+  },
+  {
+    id: 'srv-3',
+    name: 'Cardiac Wellness (ECG + Lipid + BP)',
+    price: 899,
+    originalPrice: 1600,
+    image: 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=500&q=80',
+    badge: 'Same Day ECG',
+    duration: '30 mins at clinic',
+    category: 'Heart Health',
+    description: 'Instant 12-lead ECG analysis reviewed by cardiologist along with lipid breakdown for complete cardiovascular assessment.',
+  },
+  {
+    id: 'srv-4',
+    name: 'Vitamin D3 & B12 Deficiency Test',
+    price: 799,
+    originalPrice: 1500,
+    image: 'https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=500&q=80',
+    badge: 'Fast Results',
+    duration: 'Report in 6 hrs',
+    category: 'Vitality',
+    description: 'Crucial for bone density, nerve strength, joint fatigue and chronic tiredness commonly observed across Indian adults.',
+  },
+  {
+    id: 'srv-5',
+    name: 'Thyroid Panel (T3, T4, TSH Ultrasensitive)',
+    price: 449,
+    originalPrice: 850,
+    image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=500&q=80',
+    duration: 'Report same evening',
+    category: 'Hormones',
+    description: 'Precision hormonal panel for metabolism, unexplained weight shifts and energy management.',
+  },
+  {
+    id: 'srv-6',
+    name: 'Elderly Joint & Arthritis Care Screening',
+    price: 1199,
+    originalPrice: 2200,
+    image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=500&q=80',
+    badge: 'Senior Citizen',
+    duration: '1 hr with Ortho',
+    category: 'Joint Care',
+    description: 'Uric acid, calcium, phosphorus, rheumatoid factor and knee assessment designed specifically for parents and elders.',
+  },
+];
+
+export const MOCK_PRESCRIPTIONS: Prescription[] = [
+  {
+    id: 'rx-101',
+    issuedAt: '2026-10-10',
+    doctorName: 'Dr. V. Ramana Rao',
+    doctorSpecialty: 'Senior Consultant Physician',
+    clinicName: 'Tapza Clinic — Road No. 36, Jubilee Hills, Hyderabad',
+    diagnosis: 'Type 2 Diabetes Mellitus & Essential Hypertension',
+    medicines: [
+      {
+        id: 'med-1',
+        name: 'Glycomet-GP 1 Forte (Metformin 1000mg + Glimepiride 1mg)',
+        dose: '1 Tablet after breakfast',
+        days: 30,
+        timing: ['morning'],
+        instructions: 'Take 15 minutes after breakfast with warm water',
+      },
+      {
+        id: 'med-2',
+        name: 'Telma-H (Telmisartan 40mg + Hydrochlorothiazide 12.5mg)',
+        dose: '1 Tablet morning',
+        days: 30,
+        timing: ['morning'],
+        instructions: 'Maintain fixed time daily for optimal blood pressure control',
+      },
+      {
+        id: 'med-3',
+        name: 'Shelcal 500 (Calcium + Vitamin D3)',
+        dose: '1 Tablet after lunch',
+        days: 15,
+        timing: ['afternoon'],
+        instructions: 'After lunch, do not take on empty stomach',
+      },
+      {
+        id: 'med-4',
+        name: 'Rosuvas 10 (Rosuvastatin 10mg)',
+        dose: '1 Tablet before sleep',
+        days: 30,
+        timing: ['night'],
+        instructions: 'Take at night before bed for cholesterol regulation',
+      },
+    ],
+  },
+  {
+    id: 'rx-102',
+    issuedAt: '2026-09-24',
+    doctorName: 'Dr. Mohammed Farhan',
+    doctorSpecialty: 'Cardiologist & Heart Specialist',
+    clinicName: 'Tapza Clinic — Road No. 36, Jubilee Hills, Hyderabad',
+    diagnosis: 'Post-viral Fatigue & Mild Bronchial Allergy',
+    medicines: [
+      {
+        id: 'med-5',
+        name: 'Montek-LC (Montelukast 10mg + Levocetirizine 5mg)',
+        dose: '1 Tablet bedtime',
+        days: 10,
+        timing: ['night'],
+        instructions: 'Causes mild drowsiness, avoid driving at night',
+      },
+      {
+        id: 'med-6',
+        name: 'Becozym C Forte (Vitamin B Complex + Vitamin C)',
+        dose: '1 Capsule after morning meal',
+        days: 15,
+        timing: ['morning'],
+        instructions: 'Boosts stamina and tissue repair',
+      },
+      {
+        id: 'med-7',
+        name: 'Pan-D (Pantoprazole 40mg + Domperidone 30mg)',
+        dose: '1 Capsule 30 min before breakfast',
+        days: 7,
+        timing: ['morning'],
+        instructions: 'Empty stomach half an hour before first meal',
+      },
+    ],
+  },
+  {
+    id: 'rx-103',
+    issuedAt: '2026-08-15',
+    doctorName: 'Dr. P. Sunitha Lakshmi',
+    doctorSpecialty: 'Dermatologist & Cosmetologist',
+    clinicName: 'Tapza Clinic — Benz Circle, Vijayawada',
+    diagnosis: 'Seasonal Seborrheic Dermatitis & Scalp Itch',
+    medicines: [
+      {
+        id: 'med-8',
+        name: 'Allegra 120mg (Fexofenadine)',
+        dose: '1 Tablet after dinner',
+        days: 7,
+        timing: ['night'],
+        instructions: 'Non-sedating antihistamine for allergy relief',
+      },
+      {
+        id: 'med-9',
+        name: 'Limcee 500mg (Chewable Vitamin C)',
+        dose: '1 Tablet chewable afternoon',
+        days: 15,
+        timing: ['afternoon'],
+        instructions: 'Chew thoroughly after lunch',
+      },
+    ],
+  },
+];
+
+// Helper to generate dynamic slot dates for doctors
+export const generateSlotsForDoctorAndDate = (doctorId: string, dateStr: string): Slot[] => {
+  const times = [
+    { start: '09:00 AM', end: '09:30 AM' },
+    { start: '09:30 AM', end: '10:00 AM' },
+    { start: '10:30 AM', end: '11:00 AM' },
+    { start: '11:00 AM', end: '11:30 AM' },
+    { start: '04:00 PM', end: '04:30 PM' },
+    { start: '04:30 PM', end: '05:00 PM' },
+    { start: '05:30 PM', end: '06:00 PM' },
+    { start: '06:30 PM', end: '07:00 PM' },
+    { start: '07:30 PM', end: '08:00 PM' },
+  ];
+
+  return times.map((t, idx) => {
+    // Make slot idx 2 (10:30 AM) booked to test unavailable / conflict scenario
+    const isBooked = (idx === 2 || (doctorId === 'doc-1' && idx === 5));
+    return {
+      id: `slot-${doctorId}-${dateStr}-${idx}`,
+      doctorId,
+      startsAt: t.start,
+      endsAt: t.end,
+      available: !isBooked,
+    };
+  });
+};

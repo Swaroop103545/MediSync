@@ -1,0 +1,177 @@
+import { LayoutConfig } from '../types';
+import { MOCK_DOCTORS, MOCK_SERVICES } from '../mockData';
+
+export const NORMAL_LAYOUT_CONFIG: LayoutConfig = {
+  version: 1,
+  theme: {
+    primary: '#156665',
+    secondary: '#1E8A88',
+    background: '#F2F6F5',
+    surface: '#FFFFFF',
+    textPrimary: '#1A2E2D',
+    textSecondary: '#5C7270',
+    accent: '#2BBBAD',
+  },
+  tabs: [
+    { id: 'tab-home', label: 'Home', icon: 'home', screen: 'home' },
+    { id: 'tab-bookings', label: 'Bookings', icon: 'calendar', screen: 'bookings' },
+    { id: 'tab-prescriptions', label: 'Prescriptions', icon: 'document-text', screen: 'prescriptions' },
+    { id: 'tab-profile', label: 'Profile', icon: 'person', screen: 'profile' },
+  ],
+  sections: [
+    {
+      id: 'sec-hero-normal',
+      type: 'hero_banner',
+      title: 'Good Morning, Sunita Ji!',
+      background: {
+        kind: 'gradient',
+        value: '#156665,#1E8A88,#2BBBAD',
+      },
+      items: [
+        {
+          id: 'hero-item-1',
+          greetingTelugu: 'నమస్కారం, సునీత గారు!',
+          greetingHindi: 'नमस्ते, सुनीता जी ',
+          title: 'Good Morning, Sunita!',
+          subtitle: 'Your clinic care & medicines delivered in 15 mins.',
+          hubName: 'MADHAPUR HUB',
+          deliveryTime: '15 min delivery',
+          badgeText: 'Tapza Verified Clinic',
+          statsText: '12 Doctors On-duty • Open till 9:30 PM',
+          clinicName: 'Dr. Reddy Clinic • Open',
+          searchPlaceholder: 'Search medicines, tests, Dr. Reddy... (दवाइयाँ)',
+          doseInfo: {
+            medicineName: 'Next Dose: Metformin 500mg',
+            time: '1:30 PM',
+            subtext: 'After Lunch (दोपहर भोजन के बाद) • 1 tablet',
+            doseUnit: '1 tablet',
+          },
+        },
+      ],
+    },
+    {
+      id: 'sec-chips-normal',
+      type: 'category_chips',
+      title: 'Explore Care Services',
+      background: {
+        kind: 'color',
+        value: '#F2F6F5',
+      },
+      items: [
+        { id: 'cat-1', label: 'All Services (सभी)', icon: 'apps' },
+        { id: 'cat-2', label: 'Doctor (डॉक्टर)', icon: 'medkit' },
+        { id: 'cat-3', label: 'Lab @ Home (लैब)', icon: 'flask' },
+        { id: 'cat-4', label: 'Pharmacy (दवाइयाँ)', icon: 'medical' },
+        { id: 'cat-5', label: 'BP & Sugar Check', icon: 'pulse' },
+        { id: 'cat-6', label: 'Vaccination', icon: 'shield-checkmark' },
+        { id: 'cat-7', label: 'Elderly Care', icon: 'walk' },
+      ],
+    },
+    {
+      id: 'sec-quick-normal',
+      type: 'quick_actions',
+      title: 'Quick Actions',
+      background: {
+        kind: 'color',
+        value: '#F2F6F5',
+      },
+      items: [
+        {
+          id: 'qa-1',
+          label: 'Book Doctor',
+          subtitle: 'डॉक्टर',
+          hindiLabel: 'डॉक्टर',
+          icon: 'calendar-outline',
+          bgVariant: 'mint',
+          screenTarget: 'bookings',
+        },
+        {
+          id: 'qa-2',
+          label: 'Rx Refill',
+          subtitle: 'पर्चे',
+          hindiLabel: 'पर्चे',
+          badge: '1 Active',
+          badgeVariant: 'darkGreen',
+          icon: 'document-text-outline',
+          bgVariant: 'mint',
+          screenTarget: 'prescriptions',
+        },
+        {
+          id: 'qa-3',
+          label: 'Reminders',
+          subtitle: 'दवा समय',
+          hindiLabel: 'दवा समय',
+          badge: 'Due',
+          badgeVariant: 'orange',
+          icon: 'time-outline',
+          bgVariant: 'peach',
+          screenTarget: 'prescriptions',
+        },
+        {
+          id: 'qa-4',
+          label: 'Family',
+          subtitle: 'परिवार',
+          hindiLabel: 'परिवार',
+          icon: 'people-outline',
+          bgVariant: 'cyan',
+          screenTarget: 'profile',
+        },
+      ],
+    },
+    {
+      id: 'sec-services-normal',
+      type: 'service_grid',
+      title: 'Fast Clinic Diagnostics & Care',
+      subtitle: 'Certified phlebotomist reaches you in 15-30 mins',
+      seeAllLink: true,
+      trustBadges: [
+        { label: '46% OFF', variant: 'orange' },
+        { label: '✓ NABL', variant: 'green' },
+        { label: '⚡ INSTANT', variant: 'teal' },
+        { label: '📳 Online', variant: 'indigo' },
+      ],
+      background: {
+        kind: 'color',
+        value: '#F2F6F5',
+      },
+      items: MOCK_SERVICES,
+    },
+    {
+      id: 'sec-offer-normal',
+      type: 'offer_strip',
+      title: 'Clinic Priority Service',
+      background: {
+        kind: 'gradient',
+        value: '#ECFDF5,#D1FAE5',
+      },
+      items: [
+        {
+          id: 'offer-1',
+          message: 'Tapza Fast-Track: Book online, show WhatsApp QR at desk & see doctor within 10 mins',
+          code: 'FASTCARE',
+          discount: 'Priority Lounge Pass',
+        },
+      ],
+    },
+    {
+      id: 'sec-doctors-normal',
+      type: 'doctor_carousel',
+      title: 'Available Doctors Today',
+      background: {
+        kind: 'color',
+        value: '#F2F6F5',
+      },
+      items: MOCK_DOCTORS,
+    },
+    {
+      id: 'sec-unknown-widget',
+      type: 'promotional_augmented_reality_widget',
+      title: 'Unknown Section (Testing Safe Graceful Skip)',
+      background: {
+        kind: 'color',
+        value: '#FFE4E6',
+      },
+      items: [{ test: 'should_safely_be_skipped_without_crashing' }],
+    },
+  ],
+};
