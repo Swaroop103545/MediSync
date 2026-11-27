@@ -319,15 +319,15 @@ MediSync is designed with health-data privacy in mind.
 
 Health data handling should follow applicable privacy and healthcare regulations.
 
-## Roadmap
+## Working Roadmap
 
 - [✅] Complete premium mobile UI.
 - [✅] Implement health dashboard.
 - [✅] Integrate BLE wearable devices.
+- [✅] Integrate n8n AI workflows.
 - [ ] Implement real-time health measurements.
 - [ ] Develop offline-first synchronization.
 - [ ] Implement interactive health analytics.
-- [✅] Integrate n8n AI workflows.
 - [ ] Build AI-powered health assistant.
 - [ ] Implement PDF health reports.
 - [ ] Add comprehensive unit and component tests.
