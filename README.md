@@ -325,11 +325,11 @@ Health data handling should follow applicable privacy and healthcare regulations
 - [✅] Implement health dashboard.
 - [✅] Integrate BLE wearable devices.
 - [✅] Integrate n8n AI workflows.
+- [✅] Implement PDF health reports.
 - [ ] Implement real-time health measurements.
 - [ ] Develop offline-first synchronization.
 - [ ] Implement interactive health analytics.
 - [ ] Build AI-powered health assistant.
-- [ ] Implement PDF health reports.
 - [ ] Add comprehensive unit and component tests.
 - [✅] Prepare production builds for Android and iOS.
 
